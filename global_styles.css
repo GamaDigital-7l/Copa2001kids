@@ -1,0 +1,455 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Melhorar renderização de texto */
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  
+  /* Estilos para impressão */
+  @media print {
+    body {
+      -webkit-print-color-adjust: exact;
+      color-adjust: exact;
+    }
+    
+    .no-print {
+      display: none !important;
+    }
+    
+    .print-only {
+      display: block !important;
+    }
+  }
+}
+
+@layer components {
+  /* Componentes customizados para carteirinhas */
+  .card-container {
+    @apply relative mx-auto border border-gray-200 rounded-lg overflow-hidden shadow-lg;
+  }
+  
+  .card-preview {
+    @apply bg-white relative;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  
+  .card-bleed-area {
+    @apply absolute inset-0 border-2 border-dashed border-red-300 opacity-30 pointer-events-none;
+  }
+  
+  .card-crop-marks {
+    @apply absolute border-black;
+  }
+  
+  /* Animações suaves para interações */
+  .smooth-transition {
+    @apply transition-all duration-200 ease-in-out;
+  }
+  
+  /* Loading states */
+  .loading-shimmer {
+    @apply animate-pulse bg-gradient-to-r from-gray-200 via-gray-300 to-gray-200;
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+  
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+  
+  /* Estados de foco melhorados */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
+  }
+  
+  /* Upload areas */
+  .upload-area {
+    @apply border-2 border-dashed border-gray-300 rounded-lg p-6 text-center transition-colors hover:border-gray-400;
+  }
+  
+  .upload-area.drag-over {
+    @apply border-blue-400 bg-blue-50;
+  }
+  
+  /* Status badges customizados */
+  .status-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .status-recebido {
+    @apply bg-yellow-100 text-yellow-800;
+  }
+  
+  .status-gerado {
+    @apply bg-green-100 text-green-800;
+  }
+  
+  .status-em_lote {
+    @apply bg-blue-100 text-blue-800;
+  }
+  
+  /* Tabelas responsivas */
+  .table-responsive {
+    @apply min-w-full overflow-hidden shadow ring-1 ring-black ring-opacity-5 md:rounded-lg;
+  }
+  
+  /* Formulários */
+  .form-section {
+    @apply space-y-6 p-6 bg-white rounded-lg border border-gray-200;
+  }
+  
+  .form-section-title {
+    @apply text-lg font-semibold text-gray-900 mb-4;
+  }
+  
+  /* Cards do dashboard */
+  .stat-card {
+    @apply bg-white overflow-hidden shadow rounded-lg p-5;
+  }
+  
+  .stat-card-content {
+    @apply flex items-center;
+  }
+  
+  .stat-card-icon {
+    @apply flex-shrink-0 w-8 h-8;
+  }
+  
+  .stat-card-text {
+    @apply ml-5 w-0 flex-1;
+  }
+  
+  .stat-card-label {
+    @apply text-sm font-medium text-gray-500 truncate;
+  }
+  
+  .stat-card-value {
+    @apply text-lg font-medium text-gray-900;
+  }
+}
+
+@layer utilities {
+  /* Utilidades para dimensões de carteirinha */
+  .w-card {
+    width: 85.6mm;
+  }
+  
+  .h-card {
+    height: 54mm;
+  }
+  
+  .w-card-bleed {
+    width: 89.6mm;
+  }
+  
+  .h-card-bleed {
+    height: 58mm;
+  }
+  
+  /* Utilidades para texto */
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  /* Scroll suave */
+  .scroll-smooth {
+    scroll-behavior: smooth;
+  }
+  
+  /* Hide scrollbar mas manter funcionalidade */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Truncate com tooltip */
+  .truncate-tooltip {
+    @apply truncate cursor-help;
+  }
+  
+  /* Aspect ratios customizados */
+  .aspect-card {
+    aspect-ratio: 85.6 / 54;
+  }
+  
+  .aspect-photo {
+    aspect-ratio: 3 / 4;
+  }
+  
+  /* Estados de interação melhorados */
+  .interactive {
+    @apply transition-all duration-200 ease-in-out;
+  }
+  
+  .interactive:hover {
+    @apply transform scale-105;
+  }
+  
+  .interactive:active {
+    @apply transform scale-95;
+  }
+  
+  /* Gradientes customizados */
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary) / 0.8) 100%);
+  }
+  
+  .gradient-secondary {
+    background: linear-gradient(135deg, hsl(var(--secondary)) 0%, hsl(var(--secondary) / 0.8) 100%);
+  }
+  
+  /* Sombras customizadas */
+  .shadow-card {
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  }
+  
+  .shadow-elevated {
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  }
+  
+  /* Estados de loading */
+  .loading {
+    @apply pointer-events-none opacity-70;
+  }
+  
+  .loading::before {
+    content: '';
+    @apply absolute inset-0 bg-white bg-opacity-50 z-50;
+  }
+  
+  /* Utilidades para acessibilidade */
+  .sr-only-focusable {
+    @apply sr-only;
+  }
+  
+  .sr-only-focusable:focus {
+    @apply not-sr-only absolute z-50 p-2 bg-white border rounded shadow-lg;
+  }
+  
+  /* Melhorias para mobile */
+  .touch-manipulation {
+    touch-action: manipulation;
+  }
+  
+  .tap-highlight-none {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Estilos específicos para componentes de terceiros */
+
+/* React Hook Form - melhorar aparência de erros */
+.form-error {
+  @apply text-sm text-red-600 mt-1 animate-fade-in;
+}
+
+/* html2canvas - garantir renderização correta */
+.export-target {
+  @apply will-change-transform;
+}
+
+.export-target * {
+  @apply will-change-auto;
+}
+
+/* Loading spinners customizados */
+.spinner {
+  @apply animate-spin rounded-full border-2 border-gray-200 border-t-primary;
+}
+
+.spinner-sm {
+  @apply w-4 h-4;
+}
+
+.spinner-md {
+  @apply w-6 h-6;
+}
+
+.spinner-lg {
+  @apply w-8 h-8;
+}
+
+/* Melhorias de performance para animações */
+.gpu-accelerated {
+  @apply transform-gpu will-change-transform;
+}
+
+/* Estados vazios */
+.empty-state {
+  @apply flex flex-col items-center justify-center py-12 text-gray-500;
+}
+
+.empty-state-icon {
+  @apply w-12 h-12 mb-4 text-gray-300;
+}
+
+.empty-state-title {
+  @apply text-lg font-medium text-gray-900 mb-2;
+}
+
+.empty-state-description {
+  @apply text-sm text-center max-w-sm;
+}
+
+/* Responsividade aprimorada */
+@media (max-width: 640px) {
+  .mobile-full {
+    @apply w-full;
+  }
+  
+  .mobile-stack {
+    @apply flex-col;
+  }
+  
+  .mobile-center {
+    @apply text-center;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .card-preview {
+    @apply border-2 border-black;
+  }
+  
+  .status-badge {
+    @apply border border-gray-800;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .smooth-transition,
+  .interactive,
+  .loading-shimmer {
+    @apply transition-none animate-none;
+  }
+  
+  .spinner {
+    @apply animate-none;
+  }
+  
+  .spinner::after {
+    content: '⏳';
+    @apply text-lg;
+  }
+}
+
+/* Print styles específicos */
+@media print {
+  .print-card {
+    @apply shadow-none border-2 border-black;
+  }
+  
+  .print-hidden {
+    @apply hidden;
+  }
+  
+  .print-visible {
+    @apply block;
+  }
+  
+  body {
+    @apply text-black bg-white;
+  }
+  
+  /* Quebras de página */
+  .page-break-before {
+    page-break-before: always;
+  }
+  
+  .page-break-after {
+    page-break-after: always;
+  }
+  
+  .page-break-inside-avoid {
+    page-break-inside: avoid;
+  }
+}
